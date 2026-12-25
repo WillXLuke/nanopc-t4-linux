@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# Cross-build mainline Linux 7.3 for the FriendlyElec NanoPC-T4 (Rockchip
+# Cross-build mainline Linux 7.4 for the FriendlyElec NanoPC-T4 (Rockchip
 # RK3399) on an x86_64 Debian/Ubuntu host and package it as .deb files.
 #
 # Output (in $ROOT/pkgs):
@@ -16,11 +16,11 @@
 #   debhelper (bootstrapped into tools/dh if missing)
 #
 # Usage: scripts/build-kernel-deb.sh
-#   VER=7.3 JOBS=16 DEB_VERSION=7.3.0-1 scripts/build-kernel-deb.sh
+#   VER=7.4 JOBS=16 DEB_VERSION=7.4.0-1 scripts/build-kernel-deb.sh
 
 set -euo pipefail
 
-VER=${VER:-7.3}
+VER=${VER:-7.4}
 LOCALVERSION=${LOCALVERSION:--nanopc-t4}
 DEB_VERSION=${DEB_VERSION:-${VER}.0-1}
 JOBS=${JOBS:-$(nproc)}

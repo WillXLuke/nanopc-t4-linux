@@ -1,52 +1,52 @@
-# Mainline Linux 7.3 for FriendlyElec NanoPC-T4 (RK3399)
+# Mainline Linux 7.4 for FriendlyElec NanoPC-T4 (RK3399)
 
-Cross-built on x86_64 Ubuntu 26.04 (gcc 15.2.0, `aarch64-linux-gnu-`) and
+Cross-built on x86_64 Ubuntu 26.04 (gcc 15.3.0, `aarch64-linux-gnu-`) and
 packaged as Debian packages with the in-tree `scripts/package` machinery.
 
 ## Contents
 
 | Path | What |
 |---|---|
-| `scripts/build-kernel-deb.sh` | full build: fetch 7.3, board patch, `make all`, `.deb` packaging |
+| `scripts/build-kernel-deb.sh` | full build: fetch 7.4, board patch, `make all`, `.deb` packaging |
 | `scripts/build-dtb-deb.sh` | standalone `/boot/dtb/rockchip` package |
 | `scripts/patch-builddeb.py` | installs the `/boot/Image` + `/boot/uInitrd` hooks into `scripts/package/builddeb` |
-| `patches/0001-nanopc-t4-fan-uart-overclock.patch` | fan curve (48-70 C, min 38/255), 115200 console, 2.208/1.8 GHz OPPs |
+| `patches/0001-nanopc-t4-fan-uart-overclock.patch` | fan curve (60-78 C, min 38/255), 115200 console, 2.208/1.8 GHz OPPs |
 | `configs/nanopc-t4.fragment` | `arm64 defconfig` delta: NVMe/PCIe/GMAC built in, distro extras as modules |
 | `boot/nanopc-t4-bootlinks` | kernel hook that links `/boot/Image` and `/boot/uInitrd` |
 | `boot/extlinux.conf.example` | U-Boot extlinux entry, `ttyS2` @ 115200 |
-| `pkgs/sha256sums.txt`, `pkgs/config-7.3.4-nanopc-t4` | checksums and the exact kernel config |
+| `pkgs/sha256sums.txt`, `pkgs/config-7.4.0-nanopc-t4` | checksums and the exact kernel config |
 
 Prebuilt packages (`linux-image`, `-dbg`, `-headers`, `linux-dtb`, `linux-libc-dev`,
-version `7.3.4-1`, arm64) are attached to the release:
-<https://github.com/WillXLuke/nanopc-t4-linux/releases/tag/v7.3.4-1>
+version `7.4.0-1`, arm64) are attached to the release:
+<https://github.com/WillXLuke/nanopc-t4-linux/releases/tag/v7.4.0-1>
 
 ## 1. Artifacts (`pkgs/`)
 
 | File | Size | Purpose |
 |---|---|---|
-| `linux-image-7.3.4-nanopc-t4_7.3.4-1_arm64.deb` | 37 MB | kernel `Image.gz`, 1724 modules, DTBs, `System.map`, config |
-| `linux-headers-7.3.4-nanopc-t4_7.3.4-1_arm64.deb` | 9.3 MB | pruned headers + cross-built host tools (`dkms`/out-of-tree modules) |
-| `linux-image-7.3.4-nanopc-t4-dbg_7.3.4-1_arm64.deb` | 104 MB | `vmlinux` + per-module debug symbols (optional) |
-| `linux-dtb-7.3.4-nanopc-t4_7.3.4-1_arm64.deb` | 115 KB | 50 RK3399 DTBs + `hd702e` overlay in `/boot/dtb/rockchip/` |
-| `linux-libc-dev_7.3.4-1_arm64.deb` | 1.5 MB | UAPI headers (glibc/kernel headers; conflicts with distro `linux-libc-dev`) |
-| `config-7.3.4-nanopc-t4` | 320 KB | the exact `.config` used |
-| `linux-upstream_7.3.4-1_arm64.changes/.buildinfo` | 10 KB | dpkg-buildpackage metadata |
+| `linux-image-7.4.0-nanopc-t4_7.4.0-1_arm64.deb` | 37 MB | kernel `Image.gz`, 1776 modules, DTBs, `System.map`, config |
+| `linux-headers-7.4.0-nanopc-t4_7.4.0-1_arm64.deb` | 9.3 MB | pruned headers + cross-built host tools (`dkms`/out-of-tree modules) |
+| `linux-image-7.4.0-nanopc-t4-dbg_7.4.0-1_arm64.deb` | 106 MB | `vmlinux` + per-module debug symbols (optional) |
+| `linux-dtb-7.4.0-nanopc-t4_7.4.0-1_arm64.deb` | 115 KB | 47 RK3399 DTBs + 3 overlays (incl. `hd702e`) in `/boot/dtb/rockchip/` |
+| `linux-libc-dev_7.4.0-1_arm64.deb` | 1.5 MB | UAPI headers (glibc/kernel headers; conflicts with distro `linux-libc-dev`) |
+| `config-7.4.0-nanopc-t4` | 327 KB | the exact `.config` used |
+| `linux-upstream_7.4.0-1_arm64.changes/.buildinfo` | 7.3 KB | dpkg-buildpackage metadata |
 | `sha256sums.txt` | | checksums of all packages |
 
-Kernel release string: **7.3.4-nanopc-t4** (`CONFIG_LOCALVERSION="-nanopc-t4"`),
-Debian version `7.3.4-1`.
+Kernel release string: **7.4.0-nanopc-t4** (`CONFIG_LOCALVERSION="-nanopc-t4"`),
+Debian version `7.4.0-1`.
 
 ## 2. Build summary
 
-* Source: `linux-7.3.4.tar.xz` from kernel.org, sha256
-  `b11b6df8295e8e991ff040b71aaa4994a8b55caa23b6b092907f195b5840fd1f`
-  (**stable 7.3.4**, released 2026-11-10).
+* Source: `linux-7.4.tar.xz` from kernel.org, sha256
+  `59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6`
+  (**mainline 7.4**, released 2026-12-20).
 * Config: `arch/arm64/configs/defconfig` + `configs/nanopc-t4.fragment`.
-* `make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=build-7.3.4 -j16 all`
-  ≈ 14 min on 16 vCPU; 3.7 GB of objects (full build, no object reuse).
+* `make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=build -j5 all`
+  ≈ 2 h 10 min on 5 vCPU; 4.6 GB of objects (full build, no object reuse).
 * The board patch is unchanged from the earlier builds: `rk3399-nanopc-t4.dts`
-  and `scripts/package/builddeb` are identical in 7.3, 7.3.1, 7.3.3 and 7.3.4, so the
-  same patch applies to all three lineages.
+  and `scripts/package/builddeb` still match in 7.4, so the same patch applies to
+  7.3, 7.3.1, 7.3.3, 7.3.4 and 7.4.
 * Packaging: `scripts/package/mkdebian` + `scripts/package/builddeb`, driven
   by `dpkg-buildpackage --build=binary -aarm64 -d` — i.e. exactly what
   `make bindeb-pkg` does. `-d` is required because dpkg would otherwise check
@@ -54,17 +54,17 @@ Debian version `7.3.4-1`.
   which cannot be installed on an x86_64 host; a private debhelper in
   `tools/dh/` is bootstrapped when the host has none.
 * Verified: package MD5 sums, `depmod -b` on the shipped module tree
-  (1724 modules, no unresolved deps), `rk3399-nanopc-t4.dtb` present,
+  (1776 modules, no unresolved deps), `rk3399-nanopc-t4.dtb` present,
   `vmlinuz` is the 15 MB `Image.gz`.
 
 ## 3. What is in the image package
 
 ```
-/boot/vmlinuz-7.3.4-nanopc-t4            gzip-compressed arm64 Image
-/boot/System.map-7.3.4-nanopc-t4
-/boot/config-7.3.4-nanopc-t4
-/lib/modules/7.3.4-nanopc-t4/            1724 modules + modules.dep
-/usr/lib/linux-image-7.3.4-nanopc-t4/    arm64 DTBs, rockchip/
+/boot/vmlinuz-7.4.0-nanopc-t4            gzip-compressed arm64 Image
+/boot/System.map-7.4.0-nanopc-t4
+/boot/config-7.4.0-nanopc-t4
+/lib/modules/7.4.0-nanopc-t4/            1776 modules + modules.dep
+/usr/lib/linux-image-7.4.0-nanopc-t4/    arm64 DTBs, rockchip/
                                          rk3399-nanopc-t4.dtb
                                          rk3399-nanopc-t4-hd702e.dtb (panel overlay)
 /etc/kernel/postinst.d/zz-nanopc-t4-bootlinks     /boot/Image link (see §6)
@@ -104,9 +104,9 @@ policy routing (`IP_MULTIPLE_TABLES`/`IPV6_MULTIPLE_TABLES`/`FIB_RULES`).
 ## 5. Installing on the board
 
 ```sh
-sudo dpkg -i linux-image-7.3.4-nanopc-t4_7.3.4-1_arm64.deb \
-             linux-dtb-7.3.4-nanopc-t4_7.3.4-1_arm64.deb \
-             linux-headers-7.3.4-nanopc-t4_7.3.4-1_arm64.deb
+sudo dpkg -i linux-image-7.4.0-nanopc-t4_7.4.0-1_arm64.deb \
+             linux-dtb-7.4.0-nanopc-t4_7.4.0-1_arm64.deb \
+             linux-headers-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
 sudo apt-get -f install      # only if initramfs-tools/kmod are missing
 ```
 
@@ -128,14 +128,14 @@ complete upstream package set).
 Install `linux-dtb-...` and add an entry (see `boot/extlinux.conf.example`):
 
 ```
-label linux-7.3.4-nanopc-t4
-  kernel /boot/vmlinuz-7.3.4-nanopc-t4
+label linux-7.4.0-nanopc-t4
+  kernel /boot/vmlinuz-7.4.0-nanopc-t4
   fdt /boot/dtb/rockchip/rk3399-nanopc-t4.dtb
   append root=PARTUUID=<rootfs-partuuid> rootwait rw console=ttyS2,115200n8
 ```
 
 (Without the DTB package the same file lives in
-`/usr/lib/linux-image-7.3.4-nanopc-t4/rockchip/`; copy it to `/boot/dtb/`.)
+`/usr/lib/linux-image-7.4.0-nanopc-t4/rockchip/`; copy it to `/boot/dtb/`.)
 
 * Serial console on the NanoPC-T4 is `ttyS2` at **115200** 8N1 (this build
   overrides the upstream `stdout-path` default of 1.5 Mbaud, see §11).
@@ -151,8 +151,8 @@ The image package ships hooks that relink the fixed names every time it is
 installed, upgraded or removed:
 
 ```
-/boot/Image   -> vmlinuz-7.3.4-nanopc-t4
-/boot/uInitrd -> uInitrd-7.3.4-nanopc-t4      (mkimage wrapped initrd)
+/boot/Image   -> vmlinuz-7.4.0-nanopc-t4
+/boot/uInitrd -> uInitrd-7.4.0-nanopc-t4      (mkimage wrapped initrd)
 ```
 
 * `/etc/kernel/postinst.d/zz-nanopc-t4-bootlinks` runs after initramfs-tools
@@ -183,7 +183,7 @@ Bluetooth uses `BT_HCIUART_BCM` with the matching `.hcd` file.
   machine). Package-level checks passed; runtime behaviour (HDMI/DP, USB-C,
   Wi-Fi) still needs verification on hardware.
 * Kernel and modules are unsigned (`CONFIG_MODULE_SIG` off).
-* Debug info is `CONFIG_DEBUG_INFO_REDUCED`, hence the 104 MB `-dbg` package.
+* Debug info is `CONFIG_DEBUG_INFO_REDUCED`, hence the 106 MB `-dbg` package.
 * No initramfs is built here; `initramfs-tools` on the target does that from
   the `postinst` hook.
 
@@ -245,17 +245,17 @@ running DTB/kernel predates this build.
 ## 10. Reproducing
 
 ```sh
-scripts/build-kernel-deb.sh          # VER=7.3 JOBS=16 DEB_VERSION=7.3.0-1
+scripts/build-kernel-deb.sh          # VER=7.4 JOBS=16 DEB_VERSION=7.4.0-1
 ```
 
 The script was validated end-to-end on this host: it reproduces the packages
-in `pkgs/` (full log in `logs/script-run.log`).
+in `pkgs/` (full log in `logs/build-7.4.log`).
 
 `scripts/build-dtb-deb.sh` builds the standalone `/boot/dtb/rockchip` package
 from the already-built DTBs (`SOC_PREFIX=rk3399` by default) and is called by
 the main script.
 
-Needs ~6 GB disk (`src/` 1.8 GB + `build/` 3.6 GB) and the cross toolchain
+Needs ~7 GB disk (`src/` 2.0 GB + `build/` 4.6 GB) and the cross toolchain
 (`gcc-aarch64-linux-gnu`, `device-tree-compiler`, `libssl-dev`, `libelf-dev`,
 `bc`, `flex`, `bison`, `dpkg-dev`). On a host that already has `debhelper`
 installed, plain

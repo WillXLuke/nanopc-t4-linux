@@ -1,0 +1,38 @@
+Format: 1.8
+Date: Sat, 26 Dec 2026 00:19:35 +0800
+Source: linux-upstream
+Binary: linux-headers-7.4.0-nanopc-t4 linux-image-7.4.0-nanopc-t4 linux-image-7.4.0-nanopc-t4-dbg linux-libc-dev
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: arm64
+Version: 7.4.0-1
+Distribution: stonking
+Urgency: low
+Maintainer: NanoPC-T4 build <nanopc-t4@localhost>
+Changed-By: NanoPC-T4 build <nanopc-t4@localhost>
+Description:
+ linux-headers-7.4.0-nanopc-t4 - Linux kernel headers for 7.4.0-nanopc-t4 on arm64
+ linux-image-7.4.0-nanopc-t4 - Linux kernel, version 7.4.0-nanopc-t4
+ linux-image-7.4.0-nanopc-t4-dbg - Linux kernel debugging symbols for 7.4.0-nanopc-t4
+ linux-libc-dev - Linux support headers for userspace development
+Changes:
+ linux-upstream (7.4.0-1) stonking; urgency=low
+ .
+   * Custom built Linux kernel.
+Checksums-Sha1:
+ f685507ea7f1d3a420cd68e8c9af8c47642c0b52 9801742 linux-headers-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
+ 8f92515d79c266ead4c638660877fe3ce598a25e 111510034 linux-image-7.4.0-nanopc-t4-dbg_7.4.0-1_arm64.deb
+ b3678d1f2e6ab4994b6914979b6f069c204ab8f5 39168844 linux-image-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
+ 4cb3a0fdc08deebcb63bbe308093fde8cda85191 1553132 linux-libc-dev_7.4.0-1_arm64.deb
+ 3a27935217337597d3cd36b38dafafbd35f7e9bb 7480 linux-upstream_7.4.0-1_arm64.buildinfo
+Checksums-Sha256:
+ f36a7efb2a00c2966dab53bdb3348347f5ea52c5d18187679bb93c2fdc55f28c 9801742 linux-headers-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
+ 5a418d3f6ca52015c69320c012fc3444e324af57f4da9b515d903904b3dad19e 111510034 linux-image-7.4.0-nanopc-t4-dbg_7.4.0-1_arm64.deb
+ d0120c5dfbd020d1897443e2031ca2523b17f9cfbc396938a7927c4e284a10d9 39168844 linux-image-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
+ 2e0b3ec51cb33a7b9369b8922bbb45f1d8a8ba5d5cb8c5cfbb4f990344b87bbd 1553132 linux-libc-dev_7.4.0-1_arm64.deb
+ bf8e8fdcbd006bb0182decbdd9301da1b9e75000163fe2ea5a0fae026c227dc2 7480 linux-upstream_7.4.0-1_arm64.buildinfo
+Files:
+ 5884102c8258053f9678dc67f5180909 9801742 kernel optional linux-headers-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
+ 442cb0d9f7fc00ce32354d29e47a918c 111510034 debug optional linux-image-7.4.0-nanopc-t4-dbg_7.4.0-1_arm64.deb
+ d2d803132099621f1565d08ffed8016a 39168844 kernel optional linux-image-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
+ 8eeb55b6a6f160081e8b125e60f92c09 1553132 devel optional linux-libc-dev_7.4.0-1_arm64.deb
+ 5deec35ac865c2b906cb89081f0e3f78 7480 kernel optional linux-upstream_7.4.0-1_arm64.buildinfo

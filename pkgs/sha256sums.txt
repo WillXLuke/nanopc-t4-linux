@@ -1,5 +1,5 @@
-4ce2cdee40d668748da6a0ee2a75fb9deb75d76a66f4b6c5f74cfffada04a203  ./linux-dtb-7.3.4-nanopc-t4_7.3.4-1_arm64.deb
-6098cee6edc8645633999904c567ea393e2067148e16f140faa62910c67c3b68  ./linux-headers-7.3.4-nanopc-t4_7.3.4-1_arm64.deb
-644321d8d425655c4a175e6877c28e4766e02b88ee00b7704636d0d0698f7c9d  ./linux-image-7.3.4-nanopc-t4-dbg_7.3.4-1_arm64.deb
-126a30db4ea6cf49e5a560481f512be614279cee72cd9a078345347fee757b39  ./linux-image-7.3.4-nanopc-t4_7.3.4-1_arm64.deb
-b18e50960ed9091c382011a4825a4500959760a6f5710bbff575b5ab01c14b07  ./linux-libc-dev_7.3.4-1_arm64.deb
+fc330bb281ca38dd11b000cc82ca5d07c35b63ba8990cc4fabe202cf4476a12f  ./linux-dtb-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
+f36a7efb2a00c2966dab53bdb3348347f5ea52c5d18187679bb93c2fdc55f28c  ./linux-headers-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
+d0120c5dfbd020d1897443e2031ca2523b17f9cfbc396938a7927c4e284a10d9  ./linux-image-7.4.0-nanopc-t4_7.4.0-1_arm64.deb
+5a418d3f6ca52015c69320c012fc3444e324af57f4da9b515d903904b3dad19e  ./linux-image-7.4.0-nanopc-t4-dbg_7.4.0-1_arm64.deb
+2e0b3ec51cb33a7b9369b8922bbb45f1d8a8ba5d5cb8c5cfbb4f990344b87bbd  ./linux-libc-dev_7.4.0-1_arm64.deb

@@ -7,14 +7,14 @@
 # Requires a completed kernel build in $ROOT/build.
 #
 # Usage: scripts/build-dtb-deb.sh
-#   KERNELRELEASE=7.3.0-nanopc-t4 DEB_VERSION=7.3.0-2 SOC_PREFIX=rk3399 \
+#   KERNELRELEASE=7.4.0-nanopc-t4 DEB_VERSION=7.4.0-1 SOC_PREFIX=rk3399 \
 #     scripts/build-dtb-deb.sh
 
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-KERNELRELEASE=${KERNELRELEASE:-7.3.0-nanopc-t4}
-DEB_VERSION=${DEB_VERSION:-7.3.0-2}
+KERNELRELEASE=${KERNELRELEASE:-7.4.0-nanopc-t4}
+DEB_VERSION=${DEB_VERSION:-7.4.0-1}
 SOC_PREFIX=${SOC_PREFIX:-rk3399}
 DTS_DIR=$ROOT/build/arch/arm64/boot/dts/rockchip
 STAGE=$ROOT/build/dtb-deb
